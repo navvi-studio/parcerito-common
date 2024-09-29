@@ -1,0 +1,347 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+enum DataType {
+    STRING
+    NUMBER
+    INTEGER
+    DOUBLE
+    DATE
+    TIME
+    DATETIME
+    BOOLEAN
+}
+
+enum ProductStatus {
+    RELEASED
+    DRAFT
+    ARCHIVED
+}
+
+enum ProductCatalogStatus {
+    RELEASED
+    DRAFT
+    ARCHIVED
+}
+
+enum ProductAddonSelectionGroupType {
+    RADIO
+    CHECKBOX
+    COMBINED_QUANTITY
+    INDIVIDUAL_QUANTITY
+}
+
+enum DeliveryMethod {
+    PICKUP
+    DELIVERY
+}
+
+enum OrderStatus {
+    PENDING // Before approval
+    CONFIRMED // After approval
+    CANCELLED
+    DELIVERING // In transit
+    DELIVERED // Arrived
+    RETURNED // Returned to origin
+}
+
+enum MediaType {
+    IMAGE
+    VIDEO
+    AUDIO
+}
+
+model SystemParameter {
+    system_parameter_id Int      @id @default(autoincrement())
+    code                String   @unique
+    name                String
+    value               String
+    description         String
+    created_at          DateTime @default(now())
+    updated_at          DateTime @updatedAt
+}
+
+model DataDictionary {
+    data_dictionary_id    Int                  @id @default(autoincrement())
+    code                  String               @unique
+    name                  String
+    type                  DataType
+    description           String
+    created_at            DateTime             @default(now())
+    updated_at            DateTime             @updatedAt
+    /// @DtoEntityHidden
+    data_dictionary_items DataDictionaryItem[]
+}
+
+model DataDictionaryItem {
+    data_dictionary_item_id Int            @id @default(autoincrement())
+    data_dictionary_id      Int
+    key                     String
+    value                   String
+    description             String
+    created_at              DateTime       @default(now())
+    updated_at              DateTime       @updatedAt
+    /// @DtoEntityHidden
+    data_dictionary         DataDictionary @relation(fields: [data_dictionary_id], references: [data_dictionary_id])
+
+    @@unique([data_dictionary_id, key])
+}
+
+enum DocumentType {
+    CI // Cédula de Identidad
+    RUC // Registro Único de Contribuyentes
+    PP // Pasaporte
+}
+
+model User {
+    user_id          Int              @id @default(autoincrement())
+    name             String
+    lastname         String
+    document_type    DocumentType
+    document_number  String           @unique
+    phone_number     String
+    birth_date       DateTime?
+    email            String           @unique
+    created_at       DateTime         @default(now())
+    updated_at       DateTime         @default(now()) @updatedAt
+    disabled         Boolean          @default(false)
+    /// @DtoEntityHidden
+    user_credentials UserCredentials?
+    /// @DtoEntityHidden
+    user_sessions    UserSession[]
+    /// @DtoEntityHidden
+    orders           Order[]
+}
+
+model UserCredentials {
+    user_id  Int    @id
+    email    String @unique
+    password String
+    /// @DtoEntityHidden
+    user     User   @relation(fields: [user_id], references: [user_id])
+}
+
+model UserSession {
+    user_session_id Int      @id @default(autoincrement())
+    user_id         Int
+    session_token   String   @unique
+    created_at      DateTime @default(now())
+    expiry          DateTime
+    invalidated     Boolean  @default(false)
+    /// @DtoEntityHidden
+    user            User     @relation(fields: [user_id], references: [user_id])
+}
+
+model StaffUser {
+    staff_user_id          Int                   @id @default(autoincrement())
+    name                   String
+    lastname               String
+    document_type          DocumentType
+    document_number        String
+    phone_number           String
+    email                  String                @unique
+    created_at             DateTime              @default(now())
+    updated_at             DateTime              @updatedAt
+    /// @DtoEntityHidden
+    staff_user_credentials StaffUserCredentials?
+    /// @DtoEntityHidden
+    created_products       Product[]             @relation("created_by")
+    /// @DtoEntityHidden
+    updated_products       Product[]             @relation("updated_by")
+    /// @DtoEntityHidden
+    sessions               StaffUserSession[]
+}
+
+model StaffUserCredentials {
+    staff_user_id        Int       @id
+    email                String    @unique
+    password             String
+    last_login           DateTime?
+    last_password_change DateTime?
+    /// @DtoEntityHidden
+    staff_user           StaffUser @relation(fields: [staff_user_id], references: [staff_user_id])
+}
+
+model StaffUserSession {
+    staff_user_session_id Int       @id @default(autoincrement())
+    staff_user_id         Int
+    session_token         String    @unique
+    created_at            DateTime  @default(now())
+    expiry                DateTime
+    invalidated           Boolean   @default(false)
+    /// @DtoEntityHidden
+    staff_user            StaffUser @relation(fields: [staff_user_id], references: [staff_user_id])
+}
+
+model Product {
+    product_id               Int           @id @default(autoincrement())
+    name                     String
+    description              String
+    price                    Float
+    compare_at_price         Float?
+    status                   ProductStatus @default(DRAFT)
+    created_at               DateTime      @default(now())
+    created_by_staff_user_id Int? // Foreign key for the creator
+    updated_at               DateTime      @updatedAt
+    updated_by_staff_user_id Int? // Foreign key for the last updater
+    thumbnail_media_id       Int?
+    sku                      String
+
+    /// @DtoEntityHidden
+    created_by       StaffUser?                   @relation("created_by", fields: [created_by_staff_user_id], references: [staff_user_id])
+    /// @DtoEntityHidden
+    updated_by       StaffUser?                   @relation("updated_by", fields: [updated_by_staff_user_id], references: [staff_user_id])
+    /// @DtoEntityHidden
+    thumbnail_media  Media?                       @relation(fields: [thumbnail_media_id], references: [media_id])
+    /// @DtoEntityHidden
+    selection_groups ProductAddonSelectionGroup[]
+    /// @DtoEntityHidden
+    addon_references ProductAddonRelationship[]
+    /// @DtoEntityHidden
+    presets          ProductSelectionPreset[]
+}
+
+model ProductCatalog {
+    product_catalog_id Int                      @id @default(autoincrement())
+    name               String
+    description        String
+    created_at         DateTime                 @default(now())
+    updated_at         DateTime                 @updatedAt
+    status             ProductCatalogStatus     @default(DRAFT)
+    /// @DtoEntityHidden
+    products           ProductSelectionPreset[]
+}
+
+model ProductAddonSelectionGroup {
+    selection_group_id Int                            @id @default(autoincrement())
+    name               String
+    description        String
+    type               ProductAddonSelectionGroupType
+    layout             String                         @default("default")
+    min_quantity       Int?                           @default(1)
+    max_quantity       Int?                           @default(1)
+    list_order         Int                            @default(0)
+    created_at         DateTime                       @default(now())
+    updated_at         DateTime                       @updatedAt
+    /// @DtoEntityHidden
+    products           Product[]
+    /// @DtoEntityHidden
+    addons             ProductAddonRelationship[]
+}
+
+model ProductAddonRelationship {
+    product_relationship_id   Int      @id @default(autoincrement())
+    product_id                Int
+    selection_group_id        Int
+    ind_min_quantity          Int      @default(1) // Available only for COMBINED_QUANTITY and INDIVIDUAL_QUANTITY
+    ind_max_quantity          Int      @default(1) // Available only for COMBINED_QUANTITY and INDIVIDUAL_QUANTITY
+    default_quantity          Int // For radio and checkbox, a value higher than 0 will mark the default selection. For combined and individual, this is the default quantity.
+    override_price            Float? // If set, this price will override the price of the product.
+    override_compare_at_price Float? // If set, this price will override the compare at price of the product. Only available if override_price is set.
+    included                  Boolean  @default(true) // Flag to indicate if the price goes down if the product is removed. If true, the price of the product will not go down if the item is removed.
+    created_at                DateTime @default(now())
+    updated_at                DateTime @updatedAt
+
+    // Relations
+    /// @DtoEntityHidden
+    selection_group ProductAddonSelectionGroup @relation(fields: [selection_group_id], references: [selection_group_id])
+    /// @DtoEntityHidden
+    product         Product                    @relation(fields: [product_id], references: [product_id])
+}
+
+model ProductSelectionPreset {
+    product_selection_preset_id Int              @id @default(autoincrement())
+    created_at                  DateTime         @default(now())
+    updated_at                  DateTime         @updatedAt
+    product_id                  Int
+    /// @DtoEntityHidden
+    product                     Product          @relation(fields: [product_id], references: [product_id])
+    /// @DtoEntityHidden
+    product_catalogs            ProductCatalog[]
+    // TODO: Selection group defaults
+}
+
+model Location {
+    location_id   Int      @id @default(autoincrement())
+    name          String
+    address       String
+    created_at    DateTime @default(now())
+    updated_at    DateTime @updatedAt
+    /// @DtoEntityHidden
+    orders_issued Order[]
+}
+
+model Order {
+    order_id                Int            @id @default(autoincrement())
+    user_id                 Int
+    origin_location_id      Int // TODO: Implement this
+    destination_location_id Int? // TODO: Implement this
+    price                   Float // before tax
+    total_price             Float // after tax
+    tax                     Float // IVA
+    delivery_fee            Float? // in currency
+    delivery_method         DeliveryMethod @default(PICKUP)
+    status                  OrderStatus    @default(PENDING)
+    created_at              DateTime       @default(now())
+    updated_at              DateTime       @updatedAt
+
+    /// @DtoEntityHidden
+    user            User           @relation(fields: [user_id], references: [user_id])
+    /// @DtoEntityHidden
+    order_products  OrderProduct[]
+    /// @DtoEntityHidden
+    origin_location Location       @relation(fields: [origin_location_id], references: [location_id])
+    /// @DtoEntityHidden
+    // destination_location Location?      @relation("destination_location", fields: [destination_location_id], references: [location_id])
+}
+
+model OrderProduct {
+    order_product_id Int     @id @default(autoincrement())
+    order_id         Int
+    product_id       Int
+    name             String
+    total_price      Float
+    quantity         Int
+    sku              String
+    instructions     String?
+
+    /// @DtoEntityHidden
+    order                Order?              @relation(fields: [order_id], references: [order_id])
+    /// @DtoEntityHidden
+    order_product_addons OrderProductAddon[]
+}
+
+model OrderProductAddon {
+    order_product_addon_id Int   @id @default(autoincrement())
+    order_product_id       Int
+    product_id             Int
+    total_price            Float
+    tax                    Float
+    quantity               Int
+
+    /// @DtoEntityHidden
+    order_product OrderProduct @relation(fields: [order_product_id], references: [order_product_id])
+}
+
+model Media {
+    media_id   Int       @id @default(autoincrement())
+    url        String
+    type       MediaType
+    hash       String    @unique
+    created_at DateTime  @default(now())
+    updated_at DateTime  @updatedAt
+    /// @DtoEntityHidden
+    Product    Product[]
+}
