@@ -7,7 +7,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "tsc",
-    "postinstall": "npm run build && prisma generate --schema=./prisma/schema.prisma"
+    "postinstall": "npm run build && npx prisma generate --schema=./prisma/schema.prisma"
   },
   "keywords": [],
   "author": "",
