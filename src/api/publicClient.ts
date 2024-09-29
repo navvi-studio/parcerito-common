@@ -30,6 +30,10 @@ export class PublicAPIClient extends APIClient {
         return await this.get("/products");
     }
 
+    getProduct = async (id: number): Promise<BaseResponse<Product>> => {
+        return await this.get(`/products/${id}`);
+    }
+
     getParameters = async (): Promise<BaseResponse<SystemParameter[]>> => {
         return await this.get("/system/parameters");
     }
