@@ -14,7 +14,7 @@ export abstract class APIClient {
     abstract API_ENDPOINT: string;
 
     request = async <T>(path: string, method: string, body?: any): Promise<BaseResponse<T>> => {
-        const response = await fetch(this.API_ENDPOINT + path, {
+        const response = await fetch(this.resolveUrl(path), {
             method: method,
             headers: {
                 "Content-Type": "application/json",
@@ -22,6 +22,10 @@ export abstract class APIClient {
             body: JSON.stringify(body),
         });
         return await response.json();
+    }
+
+    resolveUrl = (path: string): string => {
+        return this.API_ENDPOINT + path;
     }
 
     get = async <T>(path: string): Promise<BaseResponse<T>> => {
