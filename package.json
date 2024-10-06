@@ -7,16 +7,12 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "tsc",
-    "postinstall": "npm run build && npx prisma generate --schema=./prisma/schema.prisma"
+    "postinstall": "npm run build"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "prisma": "^5.20.0",
     "typescript": "^5.6.2"
-  },
-  "dependencies": {
-    "@prisma/client": "^5.20.0"
   }
 }
