@@ -1,58 +1,36 @@
-export enum DataType {
-    STRING,
-    NUMBER,
-    INTEGER,
-    DOUBLE,
-    DATE,
-    TIME,
-    DATETIME,
-    BOOLEAN,
-}
+export type DataType =
+    | 'STRING'
+    | 'NUMBER'
+    | 'INTEGER'
+    | 'DOUBLE'
+    | 'DATE'
+    | 'TIME'
+    | 'DATETIME'
+    | 'BOOLEAN';
 
-export enum ProductStatus {
-    RELEASED,
-    DRAFT,
-    ARCHIVED,
-}
+export type ProductStatus = 'RELEASED' | 'DRAFT' | 'ARCHIVED';
 
-export enum ProductCatalogStatus {
-    RELEASED,
-    DRAFT,
-    ARCHIVED,
-}
+export type ProductCatalogStatus = 'RELEASED' | 'DRAFT' | 'ARCHIVED';
 
-export enum ProductAddonSelectionGroupType {
-    RADIO,
-    CHECKBOX,
-    COMBINED_QUANTITY,
-    INDIVIDUAL_QUANTITY,
-}
+export type ProductAddonSelectionGroupType =
+    | 'RADIO'
+    | 'CHECKBOX'
+    | 'COMBINED_QUANTITY'
+    | 'INDIVIDUAL_QUANTITY';
 
-export enum DeliveryMethod {
-    PICKUP,
-    DELIVERY,
-}
+export type DeliveryMethod = 'PICKUP' | 'DELIVERY';
 
-export enum OrderStatus {
-    PENDING,
-    CONFIRMED,
-    CANCELLED,
-    DELIVERING,
-    DELIVERED,
-    RETURNED,
-}
+export type OrderStatus =
+    | 'PENDING'
+    | 'CONFIRMED'
+    | 'CANCELLED'
+    | 'DELIVERING'
+    | 'DELIVERED'
+    | 'RETURNED';
 
-export enum MediaType {
-    IMAGE,
-    VIDEO,
-    AUDIO,
-}
+export type MediaType = 'IMAGE' | 'VIDEO' | 'AUDIO';
 
-export enum DocumentType {
-    CI,
-    RUC,
-    PP,
-}
+export type DocumentType = 'CI' | 'RUC' | 'PP';
 
 export type SystemParameter = {
     system_parameter_id: number;
