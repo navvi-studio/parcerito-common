@@ -1,4 +1,6 @@
 import {
+    CreateOrderDto,
+    OrderProductDTO,
     Product,
     ProductCatalog,
     ProductCatalogFullDTO,
@@ -69,5 +71,17 @@ export class PublicAPIClient extends APIClient {
         code: string,
     ): Promise<BaseResponse<SystemParameter>> => {
         return await this.get(`/system/parameters/${code}`);
+    };
+
+    createOrder = async (
+        payload: CreateOrderDto,
+    ): Promise<BaseResponse<any>> => {
+        return await this.post('/orders', payload);
+    };
+
+    calculateOrderTotal = async (
+        payload: OrderProductDTO[],
+    ): Promise<BaseResponse<number>> => {
+        return await this.post('/orders/calculate_order_total', payload);
     };
 }

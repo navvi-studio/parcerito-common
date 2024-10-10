@@ -1,4 +1,5 @@
 import {
+    DeliveryMethod,
     Product,
     ProductAddonRelationship,
     ProductAddonSelectionGroup,
@@ -26,4 +27,21 @@ export type ProductSelectionPresetFullDTO = ProductSelectionPreset & {
 
 export type ProductCatalogFullDTO = ProductCatalog & {
     product_presets: ProductSelectionPresetFullDTO[];
+};
+
+export type OrderProductAddonDTO = {
+    addon_id: number; // ProductAddonRelationship
+    quantity: number;
+};
+
+export type OrderProductDTO = {
+    product_id: number;
+    quantity: number;
+    addons: OrderProductAddonDTO[];
+};
+
+export type CreateOrderDto = {
+    products: OrderProductDTO[];
+    address?: any; // TODO: Create Address DTO
+    delivery_method: DeliveryMethod;
 };
