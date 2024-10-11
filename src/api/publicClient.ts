@@ -5,6 +5,7 @@ import {
     ProductCatalog,
     ProductCatalogFullDTO,
     SystemParameter,
+    User,
 } from '../models';
 import { LoginResponse } from '../models/responses';
 import { APIClient, BaseResponse } from './apiClient';
@@ -44,6 +45,10 @@ export class PublicAPIClient extends APIClient {
     ): Promise<BaseResponse<LoginResponse>> => {
         return await this.post('/auth/login', { email, password });
     };
+
+    getMe = async (): Promise<BaseResponse<User>> => {
+        return await this.get('/users/me');
+    }
 
     getProducts = async (): Promise<BaseResponse<Product[]>> => {
         return await this.get('/products');
