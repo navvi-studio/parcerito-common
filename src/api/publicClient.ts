@@ -18,7 +18,7 @@ export class PublicAPIClient extends APIClient {
         if (API_ENDPOINT) this.API_ENDPOINT = API_ENDPOINT;
     }
 
-    tokenAccessor = (): string | undefined => {
+    tokenAccessor = async (): Promise<string | undefined> => {
         return undefined;
     };
 
@@ -31,7 +31,7 @@ export class PublicAPIClient extends APIClient {
             method: method,
             headers: {
                 'Content-Type': 'application/json',
-                Authorization: `Bearer ${this.tokenAccessor()}`,
+                Authorization: `Bearer ${await this.tokenAccessor()}`,
             },
             body: JSON.stringify(body),
         });
