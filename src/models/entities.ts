@@ -151,8 +151,8 @@ export type ProductAddonSelectionGroup = {
     type: ProductAddonSelectionGroupType;
     order: number;
     layout: string;
-    min_quantity?: number;
-    max_quantity?: number;
+    min_quantity: number;
+    max_quantity: number;
     list_order: number;
     created_at: Date;
     updated_at: Date;
@@ -167,8 +167,8 @@ export type ProductAddonRelationship = {
     ind_max_quantity: number;
     default_quantity: number;
     should_override_price: boolean;
-    override_price?: number;
-    override_compare_at_price?: number;
+    override_price: number;
+    override_compare_at_price: number;
     included: boolean;
     created_at: Date;
     updated_at: Date;
@@ -187,6 +187,24 @@ export type ProductSelectionPresetValue = {
     selection_group_id: number;
     product_id: number;
     quantity: number;
+    created_at: Date;
+    updated_at: Date;
+};
+
+export type InventoryItem = {
+    sku: string;
+    location_id: number;
+    quantity: number;
+    created_at: Date;
+    updated_at: Date;
+};
+
+export type InventoryItemChange = {
+    inventory_item_change_id: number;
+    sku: string;
+    location_id: number;
+    quantity: number;
+    reason: string;
     created_at: Date;
     updated_at: Date;
 };

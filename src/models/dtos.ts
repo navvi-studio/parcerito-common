@@ -6,7 +6,18 @@ import {
     ProductCatalog,
     ProductSelectionPreset,
     ProductSelectionPresetValue,
+    DocumentType,
 } from '.';
+
+export type CreateUserDto = {
+    name: string;
+    lastname: string;
+    document_type: DocumentType;
+    document_number: string;
+    phone_number: string;
+    email: string;
+    password: string;
+};
 
 export type ProductAddonRelationshipFullDTO = ProductAddonRelationship & {
     product: Product;

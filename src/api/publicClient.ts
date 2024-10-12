@@ -1,5 +1,6 @@
 import {
     CreateOrderDto,
+    CreateUserDto,
     OrderProductDTO,
     Product,
     ProductCatalog,
@@ -37,6 +38,10 @@ export class PublicAPIClient extends APIClient {
             body: JSON.stringify(body),
         });
         return await response.json();
+    };
+
+    register = async (createUserDto: CreateUserDto) => {
+        return await this.post('/users/register', createUserDto);
     };
 
     login = async (
