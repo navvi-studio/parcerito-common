@@ -1,6 +1,6 @@
-import { User, UserSession } from ".";
+import { Customer, UserSession } from ".";
 
 export type LoginResponse = {
-    user: User;
+    customer: Customer;
     session: UserSession;
 };

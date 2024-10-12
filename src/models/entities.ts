@@ -62,8 +62,8 @@ export type DataDictionaryItem = {
     updated_at: Date;
 };
 
-export type User = {
-    user_id: number;
+export type Customer = {
+    customer_id: number;
     name: string;
     lastname: string;
     document_type: DocumentType;
@@ -77,14 +77,17 @@ export type User = {
 };
 
 export type UserCredentials = {
-    user_id: number;
+    credentials_id: number;
+    customer_id: number;
     email: string;
     password: string;
+    disabled: boolean;
 };
 
 export type UserSession = {
     user_session_id: number;
-    user_id: number;
+    customer_id: number;
+    credentials_id: number;
     session_token: string;
     created_at: Date;
     expiry: Date;
@@ -133,6 +136,8 @@ export type Product = {
     updated_by_staff_user_id?: number;
     thumbnail_media_id?: number;
     sku: string;
+    taxable: boolean;
+    track_inventory: boolean;
 };
 
 export type ProductCatalog = {
@@ -219,7 +224,7 @@ export type Location = {
 
 export type Order = {
     order_id: number;
-    user_id: number;
+    customer_id: number;
     origin_location_id: number;
     destination_location_id?: number;
     price: number;

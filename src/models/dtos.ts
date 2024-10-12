@@ -9,7 +9,7 @@ import {
     DocumentType,
 } from '.';
 
-export type CreateUserDto = {
+export type RegisterUserDto = {
     name: string;
     lastname: string;
     document_type: DocumentType;

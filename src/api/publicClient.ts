@@ -1,12 +1,12 @@
 import {
     CreateOrderDto,
-    CreateUserDto,
+    RegisterUserDto,
     OrderProductDTO,
     Product,
     ProductCatalog,
     ProductCatalogFullDTO,
     SystemParameter,
-    User,
+    Customer,
 } from '../models';
 import { LoginResponse } from '../models/responses';
 import { APIClient, BaseResponse } from './apiClient';
@@ -40,8 +40,8 @@ export class PublicAPIClient extends APIClient {
         return await response.json();
     };
 
-    register = async (createUserDto: CreateUserDto) => {
-        return await this.post('/users/register', createUserDto);
+    register = async (dto: RegisterUserDto) => {
+        return await this.post('/auth/register', dto);
     };
 
     login = async (
@@ -51,9 +51,9 @@ export class PublicAPIClient extends APIClient {
         return await this.post('/auth/login', { email, password });
     };
 
-    getMe = async (): Promise<BaseResponse<User>> => {
-        return await this.get('/users/me');
-    }
+    getMe = async (): Promise<BaseResponse<Customer>> => {
+        return await this.get('/customers/me');
+    };
 
     getProducts = async (): Promise<BaseResponse<Product[]>> => {
         return await this.get('/products');
