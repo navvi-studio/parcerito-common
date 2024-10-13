@@ -174,7 +174,7 @@ export type ProductAddonRelationship = {
     should_override_price: boolean;
     override_price: number;
     override_compare_at_price: number;
-    included: boolean;
+    included_quantity: number;
     created_at: Date;
     updated_at: Date;
 };
