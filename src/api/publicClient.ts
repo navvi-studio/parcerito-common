@@ -84,7 +84,7 @@ export class PublicAPIClient extends APIClient {
         return await this.get(`/system/parameters/${code}`);
     };
 
-    getDataDictionaries = async (): Promise<BaseResponse<DataDictionaryFullDTO>> => {
+    getDataDictionaries = async (): Promise<BaseResponse<DataDictionaryFullDTO[]>> => {
         return await this.get('/datadict');
     }
 
