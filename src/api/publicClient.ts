@@ -7,6 +7,7 @@ import {
     ProductCatalogFullDTO,
     SystemParameter,
     Customer,
+    DataDictionaryFullDTO,
 } from '../models';
 import { LoginResponse } from '../models/responses';
 import { APIClient, BaseResponse } from './apiClient';
@@ -82,6 +83,10 @@ export class PublicAPIClient extends APIClient {
     ): Promise<BaseResponse<SystemParameter>> => {
         return await this.get(`/system/parameters/${code}`);
     };
+
+    getDataDictionaries = async (): Promise<BaseResponse<DataDictionaryFullDTO>> => {
+        return await this.get('/datadict');
+    }
 
     createOrder = async (
         payload: CreateOrderDto,

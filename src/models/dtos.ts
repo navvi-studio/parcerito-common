@@ -7,6 +7,8 @@ import {
     ProductSelectionPreset,
     ProductSelectionPresetValue,
     DocumentType,
+    DataDictionary,
+    DataDictionaryItem,
 } from '.';
 
 export type RegisterUserDto = {
@@ -55,4 +57,8 @@ export type CreateOrderDto = {
     products: OrderProductDTO[];
     address?: any; // TODO: Create Address DTO
     delivery_method: DeliveryMethod;
+};
+
+export type DataDictionaryFullDTO = DataDictionary & {
+    data_dictionary_items: DataDictionaryItem[];
 };
