@@ -23,7 +23,7 @@ export const calculatePresetPrice = (
     return preset.product.selection_groups.reduce((acc, group) => {
         const groupPrice = group.addons.reduce((acc, addon) => {
             const quantity = getQuantity(addon, preset);
-            const price = addon.override_price || addon.product.price;
+            const price = getUnitPrice(addon);
             return acc + quantity * price;
         }, 0);
 
@@ -43,7 +43,7 @@ export const getQuantity = (
     preset?: ProductSelectionPresetFullDTO,
 ): number => {
     const presetValue = preset?.preset_values.find(
-        (value) => value.addon_id === addon.product_id,
+        (value) => value.addon_id === addon.product_relationship_id,
     );
     return presetValue?.quantity || addon.default_quantity;
 };
