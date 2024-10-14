@@ -189,8 +189,7 @@ export type ProductSelectionPreset = {
 export type ProductSelectionPresetValue = {
     product_selection_preset_value_id: number;
     product_selection_preset_id: number;
-    selection_group_id: number;
-    product_id: number;
+    addon_id: number;
     quantity: number;
     created_at: Date;
     updated_at: Date;

@@ -1,8 +1,6 @@
 import {
     ProductAddonRelationshipFullDTO,
-    ProductSelectionPreset,
     ProductSelectionPresetFullDTO,
-    ProductSelectionPresetValue,
 } from './models';
 
 export const isNull = (value?: number): boolean => {
@@ -45,7 +43,7 @@ export const getQuantity = (
     preset?: ProductSelectionPresetFullDTO,
 ): number => {
     const presetValue = preset?.preset_values.find(
-        (value) => value.product_id === addon.product_id,
+        (value) => value.addon_id === addon.product_id,
     );
     return presetValue?.quantity || addon.default_quantity;
 };
