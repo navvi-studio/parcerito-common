@@ -260,6 +260,7 @@ export type Media = {
     media_id: number;
     url: string;
     type: MediaType;
+    original_mime_type: string;
     hash: string;
     created_at: Date;
     updated_at: Date;

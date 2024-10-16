@@ -9,6 +9,7 @@ import {
     DocumentType,
     DataDictionary,
     DataDictionaryItem,
+    Media,
 } from '.';
 
 export type RegisterUserDto = {
@@ -31,6 +32,7 @@ export type ProductAddonSelectionGroupFullDTO = ProductAddonSelectionGroup & {
 
 export type ProductFullDTO = Product & {
     selection_groups: ProductAddonSelectionGroupFullDTO[];
+    thumbnail_media?: Media | null;
 };
 
 export type ProductSelectionPresetFullDTO = ProductSelectionPreset & {
