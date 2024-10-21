@@ -1,4 +1,6 @@
 import {
+    OrderProduct,
+    OrderProductDTO,
     ProductAddonRelationshipFullDTO,
     ProductSelectionPresetFullDTO,
 } from './models';
@@ -31,6 +33,56 @@ export const calculatePresetPrice = (
     }, preset.product.price);
 };
 
+export const calculatePrice = (
+    preset: ProductSelectionPresetFullDTO,
+    orderProductData?: OrderProductDTO,
+): number => {
+    // Combine order data addons and only missing addons from the preset
+    const allAddons = [
+        ...(orderProductData?.addons || []),
+        ...preset.product.selection_groups
+            .flatMap((group) =>
+                group.addons.filter(
+                    (addon) =>
+                        !(orderProductData?.addons || []).some(
+                            (orderAddon) =>
+                                orderAddon.addon_id ===
+                                addon.product_relationship_id,
+                        ),
+                ),
+            )
+            .map((addon) => ({
+                addon_id: addon.product_relationship_id,
+                quantity: getQuantity(addon, preset),
+            })),
+    ];
+
+    return (
+        allAddons.reduce((acc, simpleAddon) => {
+            const group = preset.product.selection_groups.find((g) =>
+                g.addons
+                    .map((a) => a.product_relationship_id)
+                    .includes(simpleAddon.addon_id),
+            );
+
+            const addonData = group?.addons.find(
+                (a) => a.product_relationship_id === simpleAddon.addon_id,
+            );
+
+            if (!addonData) throw new Error('Addon not found');
+
+            const unitPrice = getUnitPrice(addonData);
+            let pricedQuantity = simpleAddon.quantity;
+            if (addonData.included_quantity > 0) {
+                pricedQuantity -= addonData.included_quantity;
+                pricedQuantity = Math.max(0, pricedQuantity);
+            }
+
+            return acc + pricedQuantity * unitPrice;
+        }, preset.product.price) * (orderProductData?.quantity || 1)
+    );
+};
+
 /**
  * Get the quantity of a product addon based on the preset or the default quantity
  *
@@ -48,7 +100,9 @@ export const getQuantity = (
     return presetValue?.quantity || addon.default_quantity;
 };
 
-export const getUnitPrice = (addon: ProductAddonRelationshipFullDTO): number => {
+export const getUnitPrice = (
+    addon: ProductAddonRelationshipFullDTO,
+): number => {
     if (addon.should_override_price) {
         return addon.override_price || 0;
     }
