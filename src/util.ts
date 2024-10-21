@@ -1,7 +1,9 @@
 import {
     OrderProduct,
+    OrderProductAddonDTO,
     OrderProductDTO,
     ProductAddonRelationshipFullDTO,
+    ProductAddonSelectionGroupFullDTO,
     ProductSelectionPresetFullDTO,
 } from './models';
 
@@ -36,6 +38,7 @@ export const calculatePresetPrice = (
 export const calculatePrice = (
     preset: ProductSelectionPresetFullDTO,
     orderProductData?: OrderProductDTO,
+    addonFilter: (addon: OrderProductAddonDTO) => boolean = () => true,
 ): number => {
     // Combine order data addons and only missing addons from the preset
     const allAddons = [
@@ -58,7 +61,7 @@ export const calculatePrice = (
     ];
 
     return (
-        allAddons.reduce((acc, simpleAddon) => {
+        allAddons.filter(addonFilter).reduce((acc, simpleAddon) => {
             const group = preset.product.selection_groups.find((g) =>
                 g.addons
                     .map((a) => a.product_relationship_id)
