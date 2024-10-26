@@ -54,6 +54,7 @@ export type OrderProductAddonDTO = {
 };
 
 export type OrderProductDTO = {
+    temp_id: number;
     product_id: number;
     quantity: number;
     addons: OrderProductAddonDTO[];
