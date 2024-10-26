@@ -1,5 +1,4 @@
 import {
-    DeliveryMethod,
     Product,
     ProductAddonRelationship,
     ProductAddonSelectionGroup,
@@ -10,6 +9,11 @@ import {
     DataDictionary,
     DataDictionaryItem,
     Media,
+    Discount,
+    DiscountTypeBOGO,
+    DiscountTypePercentage,
+    OrderProduct,
+    OrderProductAddon,
 } from '.';
 
 export type RegisterUserDto = {
@@ -53,12 +57,73 @@ export type OrderProductDTO = {
     product_id: number;
     quantity: number;
     addons: OrderProductAddonDTO[];
+    instructions?: string;
 };
+
+export type OrderAddressDTO = {
+    recipient_name: string;
+    full_address: string;
+    coverage_area: string; // Data dictionary COVERAGE_AREAS
+    phone_number: string;
+    reference: string;
+};
+
+export type OrderBillingDetailsDTO = {
+    name: string;
+    email: string;
+    phone_number: string;
+    address: string;
+    document_type: DocumentType;
+    document_number: string;
+};
+
+export type OrderTotal = {
+    compare_total: number;
+    total: number;
+    tax_rate: number;
+    tax: number;
+    subtotal: number;
+    product_totals: ProductTotal[];
+    applied_discounts: AppliedProductDiscount[];
+    active_discounts: ResolvedDiscount[];
+};
+
+export type ProductTotal = Omit<
+    OrderProduct,
+    'order_id' | 'order_product_id'
+> & {
+    temp_id: number;
+    order_product_addons: ProductAddonTotal[];
+};
+
+export type ProductAddonTotal = Omit<
+    OrderProductAddon,
+    'order_product_addon_id' | 'order_product_id'
+>;
+
+export type AppliedProductDiscount = {
+    discount_id: number;
+    temp_id: number;
+    old_price: number;
+    new_price: number;
+};
+
+export type ResolvedBOGO = DiscountTypeBOGO & {
+    participants: { product_id: number }[];
+};
+export type ResolvedPercentage = DiscountTypePercentage & {
+    participants: { product_id: number }[];
+};
+export type ResolvedDiscountData = ResolvedBOGO | ResolvedPercentage | null;
+
+export type ResolvedDiscount = Discount & { data: ResolvedDiscountData };
 
 export type CreateOrderDto = {
     products: OrderProductDTO[];
-    address?: any; // TODO: Create Address DTO
-    delivery_method: DeliveryMethod;
+    delivery_address: OrderAddressDTO;
+    billing_info: OrderBillingDetailsDTO;
+    payment_method: string; // Data dictionary PAYMENT_METHODS
+    order_products: OrderProductDTO[];
 };
 
 export type DataDictionaryFullDTO = DataDictionary & {

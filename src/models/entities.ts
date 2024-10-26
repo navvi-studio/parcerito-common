@@ -32,6 +32,8 @@ export type MediaType = 'IMAGE' | 'VIDEO' | 'AUDIO';
 
 export type DocumentType = 'CI' | 'RUC' | 'PP';
 
+export type DiscountType = 'BOGO' | 'PERCENTAGE';
+
 export type SystemParameter = {
     system_parameter_id: number;
     code: string;
@@ -138,6 +140,7 @@ export type Product = {
     sku: string;
     taxable: boolean;
     track_inventory: boolean;
+    discountTypePercentageDiscount_percentage_id?: number;
 };
 
 export type ProductCatalog = {
@@ -225,13 +228,39 @@ export type Order = {
     order_id: number;
     customer_id: number;
     origin_location_id: number;
-    destination_location_id?: number;
-    price: number;
-    total_price: number;
+    payment_method: string;
+    subtotal: number;
+    amount_paid: number;
     tax: number;
+    tax_rate: number;
     delivery_fee?: number;
     delivery_method: DeliveryMethod;
     status: OrderStatus;
+    created_at: Date;
+    updated_at: Date;
+};
+
+export type OrderDeliveryAddress = {
+    order_address_id: number;
+    order_id: number;
+    recipient_name: string;
+    full_address: string;
+    phone_number: string;
+    coverage_area: string;
+    reference?: string;
+    created_at: Date;
+    updated_at: Date;
+};
+
+export type OrderBillingDetails = {
+    order_billing_details_id: number;
+    order_id: number;
+    name: string;
+    document_type: DocumentType;
+    document_number: string;
+    phone_number: string;
+    email: string;
+    full_address: string;
     created_at: Date;
     updated_at: Date;
 };
@@ -251,8 +280,8 @@ export type OrderProductAddon = {
     order_product_addon_id: number;
     order_product_id: number;
     product_id: number;
+    name: string;
     total_price: number;
-    tax: number;
     quantity: number;
 };
 
@@ -262,6 +291,36 @@ export type Media = {
     type: MediaType;
     original_mime_type: string;
     hash: string;
+    created_at: Date;
+    updated_at: Date;
+};
+
+export type Discount = {
+    discount_id: number;
+    name: string;
+    description: string;
+    type: DiscountType;
+    start_date: Date;
+    end_date: Date;
+    weekdays: number;
+    disabled: boolean;
+    created_at: Date;
+    updated_at: Date;
+};
+
+export type DiscountTypeBOGO = {
+    discount_bogo_id: number;
+    discount_id: number;
+    quantity: number;
+    free_quantity: number;
+    created_at: Date;
+    updated_at: Date;
+};
+
+export type DiscountTypePercentage = {
+    discount_percentage_id: number;
+    discount_id: number;
+    percentage: number;
     created_at: Date;
     updated_at: Date;
 };

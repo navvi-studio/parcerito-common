@@ -8,6 +8,7 @@ import {
     SystemParameter,
     Customer,
     DataDictionaryFullDTO,
+    OrderTotal,
 } from '../models';
 import { LoginResponse } from '../models/responses';
 import { APIClient, BaseResponse } from './apiClient';
@@ -84,9 +85,11 @@ export class PublicAPIClient extends APIClient {
         return await this.get(`/system/parameters/${code}`);
     };
 
-    getDataDictionaries = async (): Promise<BaseResponse<DataDictionaryFullDTO[]>> => {
+    getDataDictionaries = async (): Promise<
+        BaseResponse<DataDictionaryFullDTO[]>
+    > => {
         return await this.get('/datadict');
-    }
+    };
 
     createOrder = async (
         payload: CreateOrderDto,
@@ -96,7 +99,7 @@ export class PublicAPIClient extends APIClient {
 
     calculateOrderTotal = async (
         payload: OrderProductDTO[],
-    ): Promise<BaseResponse<number>> => {
+    ): Promise<BaseResponse<OrderTotal>> => {
         return await this.post('/orders/calculate_order_total', payload);
     };
 }
