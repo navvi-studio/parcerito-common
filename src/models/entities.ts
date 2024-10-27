@@ -298,6 +298,7 @@ export type Media = {
 export type Discount = {
     discount_id: number;
     name: string;
+    short_name: string;
     description: string;
     type: DiscountType;
     start_date: Date;
@@ -313,6 +314,7 @@ export type DiscountTypeBOGO = {
     discount_id: number;
     quantity: number;
     free_quantity: number;
+    limit: number;
     created_at: Date;
     updated_at: Date;
 };
