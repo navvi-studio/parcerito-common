@@ -14,6 +14,7 @@ import {
     DiscountTypePercentage,
     OrderProduct,
     OrderProductAddon,
+    Order,
 } from '.';
 
 export type RegisterUserDto = {
@@ -127,6 +128,22 @@ export type CreateOrderDto = {
     order_products: OrderProductDTO[];
 };
 
+export type OrderFullDTO = Order & {
+    order_products: (OrderProduct & {
+        order_product_addons: OrderProductAddon[];
+    })[];
+};
+
 export type DataDictionaryFullDTO = DataDictionary & {
     data_dictionary_items: DataDictionaryItem[];
+};
+
+export type ConfirmPaymentMethodDTO = {
+    order_id: number;
+    payment_method: string;
+};
+
+export type PointsBalancesResponse = {
+    remaining_balance: number;
+    current_balance: number;
 };

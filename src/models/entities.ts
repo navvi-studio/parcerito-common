@@ -21,6 +21,7 @@ export type ProductAddonSelectionGroupType =
 export type DeliveryMethod = 'PICKUP' | 'DELIVERY';
 
 export type OrderStatus =
+    | 'MISSING_INFO'
     | 'PENDING'
     | 'CONFIRMED'
     | 'CANCELLED'
@@ -29,6 +30,10 @@ export type OrderStatus =
     | 'RETURNED';
 
 export type MediaType = 'IMAGE' | 'VIDEO' | 'AUDIO';
+
+export type PointsTransactionReason = 'PURCHASE' | 'REFUND' | 'PROMOTION';
+
+export type PointsTransactionSource = 'AUTOMATIC' | 'MANUAL';
 
 export type DocumentType = 'CI' | 'RUC' | 'PP';
 
@@ -226,9 +231,10 @@ export type Location = {
 
 export type Order = {
     order_id: number;
+    code: string;
     customer_id: number;
     origin_location_id: number;
-    payment_method: string;
+    payment_method?: string;
     subtotal: number;
     amount_paid: number;
     tax: number;
@@ -323,6 +329,26 @@ export type DiscountTypePercentage = {
     discount_percentage_id: number;
     discount_id: number;
     percentage: number;
+    created_at: Date;
+    updated_at: Date;
+};
+
+export type PointsTransaction = {
+    points_transaction_id: number;
+    customer_id: number;
+    points_awarded: number;
+    points_remaining: number;
+    reason: PointsTransactionReason;
+    source: PointsTransactionSource;
+    comments?: string;
+    created_at: Date;
+    updated_at: Date;
+};
+
+export type PointConsumptionLog = {
+    point_consumption_log_id: number;
+    customer_id: number;
+    points_consumed: number;
     created_at: Date;
     updated_at: Date;
 };

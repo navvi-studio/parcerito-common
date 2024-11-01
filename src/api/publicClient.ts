@@ -9,6 +9,7 @@ import {
     Customer,
     DataDictionaryFullDTO,
     OrderTotal,
+    ConfirmPaymentMethodDTO,
 } from '../models';
 import { LoginResponse } from '../models/responses';
 import { APIClient, BaseResponse } from './apiClient';
@@ -101,5 +102,11 @@ export class PublicAPIClient extends APIClient {
         payload: OrderProductDTO[],
     ): Promise<BaseResponse<OrderTotal>> => {
         return await this.post('/orders/calculate_order_total', payload);
+    };
+
+    confirmPaymentMethod = async (
+        payload: ConfirmPaymentMethodDTO,
+    ): Promise<BaseResponse<any>> => {
+        return await this.post(`/orders/confirm_payment_method`, payload);
     };
 }
