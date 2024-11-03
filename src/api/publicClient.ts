@@ -12,6 +12,7 @@ import {
     ConfirmPaymentMethodDTO,
     Order,
     OrderFullDTO,
+    PointsBalancesResponse,
 } from '../models';
 import { LoginResponse } from '../models/responses';
 import { APIClient, BaseResponse } from './apiClient';
@@ -114,5 +115,9 @@ export class PublicAPIClient extends APIClient {
 
     getOrders = async (): Promise<BaseResponse<OrderFullDTO[]>> => {
         return await this.get('/orders');
+    };
+
+    getPoints = async (): Promise<BaseResponse<PointsBalancesResponse>> => {
+        return await this.get('/points');
     };
 }

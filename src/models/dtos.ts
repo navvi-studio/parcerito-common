@@ -56,6 +56,7 @@ export type OrderProductAddonDTO = {
 
 export type OrderProductDTO = {
     temp_id: number;
+    using_points: boolean;
     product_id: number;
     quantity: number;
     addons: OrderProductAddonDTO[];
@@ -85,6 +86,7 @@ export type OrderTotal = {
     tax_rate: number;
     tax: number;
     subtotal: number;
+    points_used: number;
     product_totals: ProductTotal[];
     applied_discounts: AppliedProductDiscount[];
     active_discounts: ResolvedDiscount[];
@@ -101,7 +103,9 @@ export type ProductTotal = Omit<
 export type ProductAddonTotal = Omit<
     OrderProductAddon,
     'order_product_addon_id' | 'order_product_id'
->;
+> & {
+    using_points: boolean;
+};
 
 export type AppliedProductDiscount = {
     discount_id: number;

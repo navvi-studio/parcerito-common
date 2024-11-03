@@ -145,6 +145,9 @@ export type Product = {
     sku: string;
     taxable: boolean;
     track_inventory: boolean;
+    purchaseable: boolean;
+    purchaseable_with_points: boolean;
+    points_cost: number;
     discountTypePercentageDiscount_percentage_id?: number;
 };
 
@@ -183,6 +186,9 @@ export type ProductAddonRelationship = {
     override_price: number;
     override_compare_at_price: number;
     included_quantity: number;
+    purchaseable_with_points: boolean;
+    should_override_points_cost: boolean;
+    override_points_cost: number;
     created_at: Date;
     updated_at: Date;
 };
@@ -277,6 +283,7 @@ export type OrderProduct = {
     product_id: number;
     name: string;
     total_price: number;
+    points_used: number;
     quantity: number;
     sku: string;
     instructions?: string;
