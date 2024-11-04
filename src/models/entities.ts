@@ -245,6 +245,7 @@ export type Order = {
     amount_paid: number;
     tax: number;
     tax_rate: number;
+    points_used: number;
     delivery_fee?: number;
     delivery_method: DeliveryMethod;
     status: OrderStatus;
@@ -296,6 +297,7 @@ export type OrderProductAddon = {
     name: string;
     total_price: number;
     quantity: number;
+    using_points: boolean;
 };
 
 export type Media = {

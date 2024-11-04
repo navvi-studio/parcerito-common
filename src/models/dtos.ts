@@ -63,7 +63,7 @@ export type OrderProductDTO = {
     instructions?: string;
 };
 
-export type OrderAddressDTO = {
+export type OrderDeliveryAddressDTO = {
     recipient_name: string;
     full_address: string;
     coverage_area: string; // Data dictionary COVERAGE_AREAS
@@ -71,7 +71,7 @@ export type OrderAddressDTO = {
     reference: string;
 };
 
-export type OrderBillingDetailsDTO = {
+export type OrderBillingAddressDTO = {
     name: string;
     email: string;
     phone_number: string;
@@ -126,10 +126,9 @@ export type ResolvedDiscount = Discount & { data: ResolvedDiscountData };
 
 export type CreateOrderDto = {
     products: OrderProductDTO[];
-    delivery_address: OrderAddressDTO;
-    billing_info: OrderBillingDetailsDTO;
+    delivery_address: OrderDeliveryAddressDTO;
+    billing_address: OrderBillingAddressDTO | undefined;
     payment_method: string; // Data dictionary PAYMENT_METHODS
-    order_products: OrderProductDTO[];
 };
 
 export type OrderFullDTO = Order & {
