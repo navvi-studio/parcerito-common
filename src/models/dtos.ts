@@ -15,6 +15,10 @@ import {
     OrderProduct,
     OrderProductAddon,
     Order,
+    StaffUser,
+    StaffUserSession,
+    Customer,
+    UserSession,
 } from '.';
 
 export type RegisterUserDto = {
@@ -149,4 +153,24 @@ export type ConfirmPaymentMethodDTO = {
 export type PointsBalancesResponse = {
     remaining_balance: number;
     current_balance: number;
+};
+
+export type PasswordResetRequestDto = {
+    email: string;
+};
+
+export type ResetPasswordDto = {
+    email: string;
+    token: string;
+    password: string;
+};
+
+export type StaffLoginResponseDto = {
+    staff_user: StaffUser;
+    session: StaffUserSession;
+};
+
+export type UserLoginResponseDto = {
+    customer: Customer;
+    session: UserSession;
 };

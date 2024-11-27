@@ -23,6 +23,7 @@ export type DeliveryMethod = 'PICKUP' | 'DELIVERY';
 export type OrderStatus =
     | 'MISSING_INFO'
     | 'PENDING'
+    | 'PAYMENT_PENDING'
     | 'CONFIRMED'
     | 'CANCELLED'
     | 'DELIVERING'
@@ -114,8 +115,9 @@ export type StaffUser = {
 };
 
 export type StaffUserCredentials = {
+    credentials_id: number;
     staff_user_id: number;
-    email: string;
+    username: string;
     password: string;
     last_login?: Date;
     last_password_change?: Date;
@@ -124,6 +126,7 @@ export type StaffUserCredentials = {
 export type StaffUserSession = {
     staff_user_session_id: number;
     staff_user_id: number;
+    credentials_id: number;
     session_token: string;
     created_at: Date;
     expiry: Date;
@@ -324,6 +327,16 @@ export type Discount = {
     updated_at: Date;
 };
 
+export type DiscountConditionAddon = {
+    condition_id: number;
+    discount_id: number;
+    product_id: number;
+    min_quantity: number;
+    max_quantity: number;
+    created_at: Date;
+    updated_at: Date;
+};
+
 export type DiscountTypeBOGO = {
     discount_bogo_id: number;
     discount_id: number;
@@ -360,4 +373,35 @@ export type PointConsumptionLog = {
     points_consumed: number;
     created_at: Date;
     updated_at: Date;
+};
+
+export type Announcement = {
+    announcement_id: number;
+    title: string;
+    content: string;
+    send_notification: boolean;
+    created_at: Date;
+    updated_at: Date;
+};
+
+export type NotificationLog = {
+    notification_log_id: number;
+    title: string;
+    content: string;
+    recipient_id: number;
+    created_at: Date;
+    updated_at: Date;
+};
+
+export type PasswordResetRequest = {
+    request_id: number;
+    credentials_id: number;
+    token: string;
+    send_count: number;
+    invalidated: boolean;
+    used: boolean;
+    valid_until: Date;
+    created_at: Date;
+    updated_at: Date;
+    last_send?: Date;
 };

@@ -13,8 +13,8 @@ import {
     Order,
     OrderFullDTO,
     PointsBalancesResponse,
+    UserLoginResponseDto,
 } from '../models';
-import { LoginResponse } from '../models/responses';
 import { APIClient, BaseResponse } from './apiClient';
 import { ProductFullDTO } from '../models';
 
@@ -53,7 +53,7 @@ export class PublicAPIClient extends APIClient {
     login = async (
         email: string,
         password: string,
-    ): Promise<BaseResponse<LoginResponse>> => {
+    ): Promise<BaseResponse<UserLoginResponseDto>> => {
         return await this.post('/auth/login', { email, password });
     };
 

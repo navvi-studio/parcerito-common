@@ -1,0 +1,54 @@
+import {
+    SystemParameter,
+    Customer,
+    StaffLoginResponseDto,
+    StaffUser,
+} from '../models';
+import { APIClient, BaseResponse } from './apiClient';
+
+export class PrivateAPIClient extends APIClient {
+    API_ENDPOINT = 'https://parcerito-dev.navvi.studio/api/v1';
+
+    constructor(API_ENDPOINT?: string) {
+        super();
+        if (API_ENDPOINT) this.API_ENDPOINT = API_ENDPOINT;
+    }
+
+    tokenAccessor = async (): Promise<string | undefined> => {
+        return undefined;
+    };
+
+    request = async <T>(
+        path: string,
+        method: string,
+        body?: any,
+    ): Promise<T> => {
+        const response = await fetch(this.resolveUrl(path), {
+            method: method,
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${await this.tokenAccessor()}`,
+            },
+            body: JSON.stringify(body),
+        });
+        return await response.json();
+    };
+
+    login = async (
+        username: string,
+        password: string,
+    ): Promise<BaseResponse<StaffLoginResponseDto>> => {
+        return await this.post('/admin/auth/login', { username, password });
+    };
+
+    getMe = async (): Promise<BaseResponse<StaffUser>> => {
+        return await this.get('/admin/staff/me');
+    };
+
+    setParameter = async (
+        code: string,
+        value: string,
+    ): Promise<BaseResponse<SystemParameter>> => {
+        return await this.put(`/admin/system/parameters/`, { code, value });
+    };
+}
