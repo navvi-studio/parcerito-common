@@ -3,6 +3,7 @@ import {
     Customer,
     StaffLoginResponseDto,
     StaffUser,
+    ExtendedOrderFullDTO,
 } from '../models';
 import { APIClient, BaseResponse } from './apiClient';
 
@@ -50,5 +51,9 @@ export class PrivateAPIClient extends APIClient {
         value: string,
     ): Promise<BaseResponse<SystemParameter>> => {
         return await this.put(`/admin/system/parameters/`, { code, value });
+    };
+
+    getOrders = async (): Promise<BaseResponse<ExtendedOrderFullDTO[]>> => {
+        return await this.get('/admin/orders');
     };
 }

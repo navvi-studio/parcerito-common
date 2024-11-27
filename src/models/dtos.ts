@@ -19,6 +19,8 @@ import {
     StaffUserSession,
     Customer,
     UserSession,
+    OrderDeliveryAddress,
+    OrderBillingDetails,
 } from '.';
 
 export type RegisterUserDto = {
@@ -140,6 +142,17 @@ export type OrderFullDTO = Order & {
         order_product_addons: OrderProductAddon[];
     })[];
 };
+
+export type ExtendedOrderFullDTO = Order & {
+    order_products: (OrderProduct & {
+        order_product_addons: OrderProductAddon[];
+        product: ProductFullDTO;
+    })[];
+    customer: Customer;
+    delivery_address: OrderDeliveryAddress | null;
+    billing_address: OrderBillingDetails | null;
+};
+
 
 export type DataDictionaryFullDTO = DataDictionary & {
     data_dictionary_items: DataDictionaryItem[];
