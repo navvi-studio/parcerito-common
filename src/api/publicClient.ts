@@ -61,6 +61,10 @@ export class PublicAPIClient extends APIClient {
         return await this.get('/customers/me');
     };
 
+    sendQrAuth = async (): Promise<BaseResponse<{}>> => {
+        return await this.get('/qr-auth/send');
+    };
+
     getProducts = async (): Promise<BaseResponse<Product[]>> => {
         return await this.get('/products');
     };
