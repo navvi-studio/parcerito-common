@@ -151,7 +151,6 @@ export type Product = {
     purchaseable: boolean;
     purchaseable_with_points: boolean;
     points_cost: number;
-    discountTypePercentageDiscount_percentage_id?: number;
 };
 
 export type ProductCatalog = {
@@ -181,6 +180,8 @@ export type ProductAddonRelationship = {
     product_relationship_id: number;
     product_id: number;
     selection_group_id: number;
+    description?: string;
+    icon?: string;
     order: number;
     ind_min_quantity: number;
     ind_max_quantity: number;
