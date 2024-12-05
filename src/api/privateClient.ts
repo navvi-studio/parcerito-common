@@ -56,4 +56,10 @@ export class PrivateAPIClient extends APIClient {
     getOrders = async (): Promise<BaseResponse<ExtendedOrderFullDTO[]>> => {
         return await this.get('/admin/orders');
     };
+
+    getOrderByCode = async (
+        code: string,
+    ): Promise<BaseResponse<ExtendedOrderFullDTO>> => {
+        return await this.get(`/admin/orders/order/${code}`);
+    }
 }

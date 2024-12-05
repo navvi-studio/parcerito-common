@@ -297,6 +297,7 @@ export type OrderProduct = {
 export type OrderProductAddon = {
     order_product_addon_id: number;
     order_product_id: number;
+    addon_id: number;
     product_id: number;
     name: string;
     total_price: number;
