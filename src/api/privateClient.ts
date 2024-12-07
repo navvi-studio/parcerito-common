@@ -69,12 +69,12 @@ export class PrivateAPIClient extends APIClient {
     updateDeliveryAddress = async (
         payload: UpdateOrderDeliveryAddressDTO,
     ): Promise<BaseResponse<Order>> => {
-        return await this.post(`/orders/update_delivery_address`, payload);
+        return await this.post(`/admin/orders/update_delivery_address`, payload);
     };
 
     updateOrderStatus = async (
         payload: UpdateOrderStatusDTO,
     ): Promise<BaseResponse<Order>> => {
-        return await this.post(`/orders/update_status`, payload);
+        return await this.post(`/admin/orders/update_status`, payload);
     };
 }
