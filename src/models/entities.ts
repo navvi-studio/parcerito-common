@@ -305,6 +305,15 @@ export type OrderProductAddon = {
     using_points: boolean;
 };
 
+export type OrderStatusLog = {
+    order_status_log_id: number;
+    order_id: number;
+    previous_status: OrderStatus;
+    status: OrderStatus;
+    comments?: string;
+    created_at: Date;
+};
+
 export type Media = {
     media_id: number;
     url: string;

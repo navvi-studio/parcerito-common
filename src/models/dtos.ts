@@ -21,6 +21,7 @@ import {
     UserSession,
     OrderDeliveryAddress,
     OrderBillingDetails,
+    OrderStatus,
 } from '.';
 
 export type RegisterUserDto = {
@@ -153,7 +154,6 @@ export type ExtendedOrderFullDTO = Order & {
     billing_address: OrderBillingDetails | null;
 };
 
-
 export type DataDictionaryFullDTO = DataDictionary & {
     data_dictionary_items: DataDictionaryItem[];
 };
@@ -186,4 +186,19 @@ export type StaffLoginResponseDto = {
 export type UserLoginResponseDto = {
     customer: Customer;
     session: UserSession;
+};
+
+export type UpdateOrderDTO = {
+    order_id: number;
+};
+
+export type UpdateOrderDeliveryAddressDTO = UpdateOrderDTO & {
+    delivery_address: OrderDeliveryAddressDTO;
+    send_notification: boolean;
+    update_price: boolean;
+};
+
+export type UpdateOrderStatusDTO = UpdateOrderDTO & {
+    status: OrderStatus;
+    send_notification: boolean;
 };
