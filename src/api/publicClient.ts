@@ -15,8 +15,6 @@ import {
     PointsBalancesResponse,
     UserLoginResponseDto,
     ResetPasswordDto,
-    UpdateOrderDeliveryAddressDTO,
-    UpdateOrderStatusDTO,
 } from '../models';
 import { APIClient, BaseResponse } from './apiClient';
 import { ProductFullDTO } from '../models';
@@ -136,17 +134,5 @@ export class PublicAPIClient extends APIClient {
 
     getPoints = async (): Promise<BaseResponse<PointsBalancesResponse>> => {
         return await this.get('/points');
-    };
-
-    updateDeliveryAddress = async (
-        payload: UpdateOrderDeliveryAddressDTO,
-    ): Promise<BaseResponse<Order>> => {
-        return await this.post(`/orders/update_delivery_address`, payload);
-    };
-
-    updateOrderStatus = async (
-        payload: UpdateOrderStatusDTO,
-    ): Promise<BaseResponse<Order>> => {
-        return await this.post(`/orders/update_status`, payload);
     };
 }

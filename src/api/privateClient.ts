@@ -4,6 +4,9 @@ import {
     StaffLoginResponseDto,
     StaffUser,
     ExtendedOrderFullDTO,
+    UpdateOrderDeliveryAddressDTO,
+    Order,
+    UpdateOrderStatusDTO,
 } from '../models';
 import { APIClient, BaseResponse } from './apiClient';
 
@@ -61,5 +64,17 @@ export class PrivateAPIClient extends APIClient {
         code: string,
     ): Promise<BaseResponse<ExtendedOrderFullDTO>> => {
         return await this.get(`/admin/orders/order/${code}`);
-    }
+    };
+
+    updateDeliveryAddress = async (
+        payload: UpdateOrderDeliveryAddressDTO,
+    ): Promise<BaseResponse<Order>> => {
+        return await this.post(`/orders/update_delivery_address`, payload);
+    };
+
+    updateOrderStatus = async (
+        payload: UpdateOrderStatusDTO,
+    ): Promise<BaseResponse<Order>> => {
+        return await this.post(`/orders/update_status`, payload);
+    };
 }
