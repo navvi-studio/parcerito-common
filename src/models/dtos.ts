@@ -75,7 +75,7 @@ export type OrderDeliveryAddressDTO = {
     full_address: string;
     coverage_area: string; // Data dictionary COVERAGE_AREAS
     phone_number: string;
-    reference: string;
+    reference?: string;
 };
 
 export type OrderBillingAddressDTO = {
