@@ -202,3 +202,14 @@ export type UpdateOrderStatusDTO = UpdateOrderDTO & {
     status: OrderStatus;
     send_notification: boolean;
 };
+
+export type CustomerProfileResponse = {
+    customer: Customer;
+    has_credentials: boolean;
+    orders_count: number;
+    recent_orders: Order[];
+    amounts_spent: {
+        total: number;
+        delivery_fees: number;
+    };
+};

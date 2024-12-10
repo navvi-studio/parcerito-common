@@ -7,6 +7,7 @@ import {
     UpdateOrderDeliveryAddressDTO,
     Order,
     UpdateOrderStatusDTO,
+    CustomerProfileResponse,
 } from '../models';
 import { APIClient, BaseResponse } from './apiClient';
 
@@ -60,7 +61,9 @@ export class PrivateAPIClient extends APIClient {
         return await this.get('/admin/orders');
     };
 
-    getRecentlyClosedOrders = async (): Promise<BaseResponse<ExtendedOrderFullDTO[]>> => {
+    getRecentlyClosedOrders = async (): Promise<
+        BaseResponse<ExtendedOrderFullDTO[]>
+    > => {
         return await this.get('/admin/orders/recently_closed');
     };
 
@@ -73,12 +76,21 @@ export class PrivateAPIClient extends APIClient {
     updateDeliveryAddress = async (
         payload: UpdateOrderDeliveryAddressDTO,
     ): Promise<BaseResponse<Order>> => {
-        return await this.post(`/admin/orders/update_delivery_address`, payload);
+        return await this.post(
+            `/admin/orders/update_delivery_address`,
+            payload,
+        );
     };
 
     updateOrderStatus = async (
         payload: UpdateOrderStatusDTO,
     ): Promise<BaseResponse<Order>> => {
         return await this.post(`/admin/orders/update_status`, payload);
+    };
+
+    getCustomerProfile = async (
+        id: number,
+    ): Promise<BaseResponse<CustomerProfileResponse>> => {
+        return await this.get(`/admin/customers/customer/${id}`);
     };
 }
