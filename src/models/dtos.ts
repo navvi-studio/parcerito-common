@@ -212,4 +212,5 @@ export type CustomerProfileResponse = {
         total: number;
         delivery_fees: number;
     };
+    point_balances: PointsBalancesResponse;
 };
