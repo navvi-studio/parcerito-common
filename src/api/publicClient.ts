@@ -15,6 +15,7 @@ import {
     PointsBalancesResponse,
     UserLoginResponseDto,
     ResetPasswordDto,
+    ExtendedOrderFullDTO,
 } from '../models';
 import { APIClient, BaseResponse } from './apiClient';
 import { ProductFullDTO } from '../models';
@@ -130,6 +131,10 @@ export class PublicAPIClient extends APIClient {
 
     getOrders = async (): Promise<BaseResponse<OrderFullDTO[]>> => {
         return await this.get('/orders');
+    };
+
+    getCustomerOrder = async (order_id: number): Promise<BaseResponse<ExtendedOrderFullDTO>> => {
+        return await this.get('/orders/order/' + order_id);
     };
 
     getPoints = async (): Promise<BaseResponse<PointsBalancesResponse>> => {
