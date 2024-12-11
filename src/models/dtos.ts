@@ -135,7 +135,7 @@ export type CreateOrderDto = {
     products: OrderProductDTO[];
     delivery_address: OrderDeliveryAddressDTO;
     billing_address: OrderBillingAddressDTO | undefined;
-    payment_method: string; // Data dictionary PAYMENT_METHODS
+    payment_method?: string; // Data dictionary PAYMENT_METHODS
 };
 
 export type OrderFullDTO = Order & {
