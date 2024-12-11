@@ -246,15 +246,17 @@ export type Order = {
     origin_location_id: number;
     payment_method?: string;
     subtotal: number;
-    amount_paid: number;
     tax: number;
     tax_rate: number;
+    total: number;
     points_used: number;
     delivery_fee?: number;
+    amount_paid: number;
     delivery_method: DeliveryMethod;
     status: OrderStatus;
     created_at: Date;
     updated_at: Date;
+    closed_at?: Date;
 };
 
 export type OrderDeliveryAddress = {
