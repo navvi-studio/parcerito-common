@@ -21,13 +21,14 @@ export type ProductAddonSelectionGroupType =
 export type DeliveryMethod = 'PICKUP' | 'DELIVERY';
 
 export type OrderStatus =
-    | 'MISSING_INFO'
     | 'PENDING'
+    | 'MISSING_INFO'
     | 'PAYMENT_PENDING'
     | 'CONFIRMED'
-    | 'CANCELLED'
+    | 'PREPARING'
     | 'DELIVERING'
     | 'DELIVERED'
+    | 'CANCELLED'
     | 'RETURNED';
 
 export type MediaType = 'IMAGE' | 'VIDEO' | 'AUDIO';
