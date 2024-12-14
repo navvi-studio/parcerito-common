@@ -214,3 +214,8 @@ export type CustomerProfileResponse = {
     };
     point_balances: PointsBalancesResponse;
 };
+
+export type UserResetPasswordDto = {
+    old_password: string;
+    new_password: string;
+}
