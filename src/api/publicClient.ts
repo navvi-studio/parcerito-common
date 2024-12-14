@@ -129,11 +129,13 @@ export class PublicAPIClient extends APIClient {
         return await this.post(`/orders/confirm_payment_method`, payload);
     };
 
-    getOrders = async (): Promise<BaseResponse<OrderFullDTO[]>> => {
+    getOrders = async (): Promise<BaseResponse<ExtendedOrderFullDTO[]>> => {
         return await this.get('/orders');
     };
 
-    getCustomerOrder = async (order_id: number): Promise<BaseResponse<ExtendedOrderFullDTO>> => {
+    getCustomerOrder = async (
+        order_id: number,
+    ): Promise<BaseResponse<ExtendedOrderFullDTO>> => {
         return await this.get('/orders/order/' + order_id);
     };
 
