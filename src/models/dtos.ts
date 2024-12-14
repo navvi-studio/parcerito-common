@@ -218,4 +218,8 @@ export type CustomerProfileResponse = {
 export type UserResetPasswordDto = {
     old_password: string;
     new_password: string;
-}
+};
+
+export type SetNotificationTokenDto = {
+    expo_token?: string;
+};

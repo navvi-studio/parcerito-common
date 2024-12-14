@@ -55,8 +55,9 @@ export class PublicAPIClient extends APIClient {
     login = async (
         email: string,
         password: string,
+        expo_token?: string,
     ): Promise<BaseResponse<UserLoginResponseDto>> => {
-        return await this.post('/auth/login', { email, password });
+        return await this.post('/auth/login', { email, password, expo_token });
     };
 
     requestPasswordReset = async (email: string): Promise<BaseResponse<{}>> => {
@@ -142,4 +143,10 @@ export class PublicAPIClient extends APIClient {
     getPoints = async (): Promise<BaseResponse<PointsBalancesResponse>> => {
         return await this.get('/points');
     };
+
+    setNotificationToken = async (
+        token: string,
+    ): Promise<BaseResponse<{}>> => {
+        return await this.post('/notifications/token', { token });
+    }
 }
