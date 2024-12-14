@@ -8,6 +8,8 @@ import {
     Order,
     UpdateOrderStatusDTO,
     CustomerProfileResponse,
+    AddManualPointsDTO,
+    ConsumePointsDTO,
 } from '../models';
 import { APIClient, BaseResponse } from './apiClient';
 
@@ -92,5 +94,17 @@ export class PrivateAPIClient extends APIClient {
         id: number,
     ): Promise<BaseResponse<CustomerProfileResponse>> => {
         return await this.get(`/admin/customers/customer/${id}`);
+    };
+
+    addManualPoints = async (
+        dto: AddManualPointsDTO,
+    ): Promise<BaseResponse<Customer>> => {
+        return await this.post(`/admin/points/add`, dto);
+    };
+
+    consumePoints = async (
+        dto: ConsumePointsDTO,
+    ): Promise<BaseResponse<Customer>> => {
+        return await this.post(`/admin/points/consume`, dto);
     };
 }

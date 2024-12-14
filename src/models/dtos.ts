@@ -22,6 +22,8 @@ import {
     OrderDeliveryAddress,
     OrderBillingDetails,
     OrderStatus,
+    PointsTransactionSource,
+    PointsTransactionReason,
 } from '.';
 
 export type RegisterUserDto = {
@@ -223,3 +225,16 @@ export type UserResetPasswordDto = {
 export type SetNotificationTokenDto = {
     expo_token?: string;
 };
+
+export type AddManualPointsDTO = {
+    customer_id: number;
+    points: number;
+};
+
+export type AddPointsDTO = AddManualPointsDTO & {
+    source: PointsTransactionSource;
+    reason: PointsTransactionReason;
+    comments?: string;
+};
+
+export type ConsumePointsDTO = AddManualPointsDTO & {};
