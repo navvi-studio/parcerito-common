@@ -16,6 +16,7 @@ import {
     UserLoginResponseDto,
     ResetPasswordDto,
     ExtendedOrderFullDTO,
+    UserResetPasswordDto,
 } from '../models';
 import { APIClient, BaseResponse } from './apiClient';
 import { ProductFullDTO } from '../models';
@@ -144,9 +145,13 @@ export class PublicAPIClient extends APIClient {
         return await this.get('/points');
     };
 
-    setNotificationToken = async (
-        token: string,
-    ): Promise<BaseResponse<{}>> => {
+    setNotificationToken = async (token: string): Promise<BaseResponse<{}>> => {
         return await this.post('/notifications/token', { token });
-    }
+    };
+
+    userChangePassword = async (
+        payload: UserResetPasswordDto,
+    ): Promise<BaseResponse<{}>> => {
+        return await this.post('/auth/user_reset_password', payload);
+    };
 }
