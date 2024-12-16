@@ -108,6 +108,12 @@ export class PrivateAPIClient extends APIClient {
         return await this.post(`/admin/points/consume`, dto);
     };
 
+    rollbackPoints = async (
+        dto: ConsumePointsDTO,
+    ): Promise<BaseResponse<Customer>> => {
+        return await this.post(`/admin/points/rollback`, dto);
+    };
+
     searchCustomers = async (
         field: string,
         query: string,
