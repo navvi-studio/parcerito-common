@@ -26,14 +26,16 @@ import {
     PointsTransactionReason,
 } from '.';
 
-export type RegisterUserDto = {
+export type UpdateUserDTO = {
     name: string;
     lastname: string;
+    email: string;
+    phone_number: string;
+};
+
+export type RegisterUserDto = UpdateUserDTO & {
     document_type: DocumentType;
     document_number: string;
-    phone_number: string;
-    email: string;
-    password: string;
 };
 
 export type ProductAddonRelationshipFullDTO = ProductAddonRelationship & {

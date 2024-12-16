@@ -17,6 +17,7 @@ import {
     ResetPasswordDto,
     ExtendedOrderFullDTO,
     UserResetPasswordDto,
+    UpdateUserDTO,
 } from '../models';
 import { APIClient, BaseResponse } from './apiClient';
 import { ProductFullDTO } from '../models';
@@ -154,4 +155,10 @@ export class PublicAPIClient extends APIClient {
     ): Promise<BaseResponse<{}>> => {
         return await this.post('/auth/user_reset_password', payload);
     };
+
+    updateCustomerDetails = async (
+        payload: UpdateUserDTO,
+    ): Promise<BaseResponse<Customer>> => {
+        return await this.post('/customers/update', payload);
+    }
 }

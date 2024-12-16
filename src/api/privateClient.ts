@@ -111,7 +111,10 @@ export class PrivateAPIClient extends APIClient {
     searchCustomers = async (
         field: string,
         query: string,
+        page: number = 0,
     ): Promise<BaseResponse<Customer[]>> => {
-        return await this.get(`/admin/customers/search?field=${field}&query=${query}`);
-    }
+        return await this.get(
+            `/admin/customers/search?field=${encodeURIComponent(field)}&query=${encodeURIComponent(query)}&page=${page}`,
+        );
+    };
 }
