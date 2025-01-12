@@ -37,6 +37,7 @@ export type UpdateUserDTO = {
 export type RegisterUserDto = UpdateUserDTO & {
     document_type: DocumentType;
     document_number: string;
+    password: string;
 };
 
 export type ProductAddonRelationshipFullDTO = ProductAddonRelationship & {
