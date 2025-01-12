@@ -26,6 +26,7 @@ export type OrderStatus =
     | 'PAYMENT_PENDING'
     | 'CONFIRMED'
     | 'PREPARING'
+    | 'READY'
     | 'DELIVERING'
     | 'DELIVERED'
     | 'CANCELLED'
@@ -98,6 +99,7 @@ export type UserSession = {
     customer_id: number;
     credentials_id: number;
     session_token: string;
+    expo_token?: string;
     created_at: Date;
     expiry: Date;
     invalidated: boolean;
@@ -418,4 +420,10 @@ export type PasswordResetRequest = {
     created_at: Date;
     updated_at: Date;
     last_send?: Date;
+};
+
+export type Sequence = {
+    sequence_id: number;
+    code: string;
+    next_value: number;
 };
