@@ -24,6 +24,7 @@ import {
     OrderStatus,
     PointsTransactionSource,
     PointsTransactionReason,
+    DeliveryMethod,
 } from '.';
 
 export type UpdateUserDTO = {
@@ -137,7 +138,8 @@ export type ResolvedDiscount = Discount & { data: ResolvedDiscountData };
 
 export type CreateOrderDto = {
     products: OrderProductDTO[];
-    delivery_address: OrderDeliveryAddressDTO;
+    delivery_method: DeliveryMethod;
+    delivery_address: OrderDeliveryAddressDTO | undefined;
     billing_address: OrderBillingAddressDTO | undefined;
     payment_method?: string; // Data dictionary PAYMENT_METHODS
 };
