@@ -154,6 +154,8 @@ export type Product = {
     purchaseable: boolean;
     purchaseable_with_points: boolean;
     points_cost: number;
+    delivery_fee: number;
+    pickup_fee: number;
 };
 
 export type ProductCatalog = {
@@ -172,6 +174,8 @@ export type ProductAddonSelectionGroup = {
     type: ProductAddonSelectionGroupType;
     order: number;
     layout: string;
+    primary: boolean;
+    show_hint: boolean;
     min_quantity: number;
     max_quantity: number;
     list_order: number;
@@ -190,6 +194,7 @@ export type ProductAddonRelationship = {
     ind_max_quantity: number;
     default_quantity: number;
     should_override_price: boolean;
+    override_name?: string;
     override_price: number;
     override_compare_at_price: number;
     included_quantity: number;
