@@ -18,7 +18,7 @@ export type ProductAddonSelectionGroupType =
     | 'COMBINED_QUANTITY'
     | 'INDIVIDUAL_QUANTITY';
 
-export type DeliveryMethod = 'PICKUP' | 'DELIVERY';
+export type DeliveryMethod = 'PICKUP' | 'DELIVERY' | 'TABLE';
 
 export type OrderStatus =
     | 'PENDING'
@@ -265,6 +265,7 @@ export type Order = {
     created_at: Date;
     updated_at: Date;
     closed_at?: Date;
+    table_number?: string;
 };
 
 export type OrderDeliveryAddress = {

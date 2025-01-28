@@ -18,6 +18,7 @@ import {
     ExtendedOrderFullDTO,
     UserResetPasswordDto,
     UpdateUserDTO,
+    DeliveryMethod,
 } from '../models';
 import { APIClient, BaseResponse } from './apiClient';
 import { ProductFullDTO } from '../models';
@@ -122,8 +123,13 @@ export class PublicAPIClient extends APIClient {
 
     calculateOrderTotal = async (
         payload: OrderProductDTO[],
+        deliveryMethod?: DeliveryMethod,
     ): Promise<BaseResponse<OrderTotal>> => {
-        return await this.post('/orders/calculate_order_total', payload);
+        let url = '/orders/calculate_order_total';
+        if (deliveryMethod) {
+            url += '?method=' + deliveryMethod;
+        }
+        return await this.post(url, payload);
     };
 
     confirmPaymentMethod = async (
@@ -160,5 +166,5 @@ export class PublicAPIClient extends APIClient {
         payload: UpdateUserDTO,
     ): Promise<BaseResponse<Customer>> => {
         return await this.post('/customers/update', payload);
-    }
+    };
 }

@@ -143,6 +143,7 @@ export type CreateOrderDto = {
     delivery_address: OrderDeliveryAddressDTO | undefined;
     billing_address: OrderBillingAddressDTO | undefined;
     payment_method?: string; // Data dictionary PAYMENT_METHODS
+    table_number?: string;
 };
 
 export type OrderFullDTO = Order & {
