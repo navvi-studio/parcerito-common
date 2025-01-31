@@ -257,6 +257,7 @@ export type Order = {
     tax: number;
     tax_rate: number;
     total: number;
+    delivery_method_fees: number;
     points_used: number;
     delivery_fee?: number;
     amount_paid: number;
@@ -299,6 +300,7 @@ export type OrderProduct = {
     product_id: number;
     name: string;
     total_price: number;
+    delivery_method_fee: number;
     points_used: number;
     quantity: number;
     sku: string;
