@@ -96,6 +96,7 @@ export type OrderBillingAddressDTO = {
 export type OrderTotal = {
     compare_total: number;
     total: number;
+    delivery_method_fees: number;
     tax_rate: number;
     tax: number;
     subtotal: number;
