@@ -31,26 +31,6 @@ export class PublicAPIClient extends APIClient {
         if (API_ENDPOINT) this.API_ENDPOINT = API_ENDPOINT;
     }
 
-    tokenAccessor = async (): Promise<string | undefined> => {
-        return undefined;
-    };
-
-    request = async <T>(
-        path: string,
-        method: string,
-        body?: any,
-    ): Promise<T> => {
-        const response = await fetch(this.resolveUrl(path), {
-            method: method,
-            headers: {
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${await this.tokenAccessor()}`,
-            },
-            body: JSON.stringify(body),
-        });
-        return await response.json();
-    };
-
     register = async (dto: RegisterUserDto) => {
         return await this.post('/auth/register', dto);
     };
@@ -124,10 +104,14 @@ export class PublicAPIClient extends APIClient {
     calculateOrderTotal = async (
         payload: OrderProductDTO[],
         deliveryMethod?: DeliveryMethod,
+        coverageArea?: string,
     ): Promise<BaseResponse<OrderTotal>> => {
         let url = '/orders/calculate_order_total';
         if (deliveryMethod) {
             url += '?method=' + deliveryMethod;
+            if (coverageArea) {
+                url += '&coverage_area=' + coverageArea;
+            }
         }
         return await this.post(url, payload);
     };

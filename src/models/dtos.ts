@@ -245,3 +245,5 @@ export type AddPointsDTO = AddManualPointsDTO & {
 };
 
 export type ConsumePointsDTO = AddManualPointsDTO & {};
+
+export type ProductWithMedia = Product & { thumbnail_media: Media };

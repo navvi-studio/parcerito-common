@@ -10,6 +10,8 @@ import {
     CustomerProfileResponse,
     AddManualPointsDTO,
     ConsumePointsDTO,
+    ProductWithMedia,
+    Media,
 } from '../models';
 import { APIClient, BaseResponse } from './apiClient';
 
@@ -20,26 +22,6 @@ export class PrivateAPIClient extends APIClient {
         super();
         if (API_ENDPOINT) this.API_ENDPOINT = API_ENDPOINT;
     }
-
-    tokenAccessor = async (): Promise<string | undefined> => {
-        return undefined;
-    };
-
-    request = async <T>(
-        path: string,
-        method: string,
-        body?: any,
-    ): Promise<T> => {
-        const response = await fetch(this.resolveUrl(path), {
-            method: method,
-            headers: {
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${await this.tokenAccessor()}`,
-            },
-            body: JSON.stringify(body),
-        });
-        return await response.json();
-    };
 
     login = async (
         username: string,
@@ -123,4 +105,38 @@ export class PrivateAPIClient extends APIClient {
             `/admin/customers/search?field=${encodeURIComponent(field)}&query=${encodeURIComponent(query)}&page=${page}`,
         );
     };
+
+    getProducts = async (
+        skip: number = 0,
+        take: number = 25,
+        query?: string,
+    ): Promise<BaseResponse<ProductWithMedia[]>> => {
+        let url = `/admin/products?skip=${skip}&take=${take}`;
+        if (query) {
+            url += `&query=${encodeURIComponent(query)}`;
+        }
+        return await this.get(url);
+    };
+
+    getAllMedia = async (
+        skip: number = 0,
+        take: number = 25,
+        query?: string,
+    ): Promise<BaseResponse<Media[]>> => {
+        let url = `/admin/media?skip=${skip}&take=${take}`;
+        if (query) {
+            url += `&query=${encodeURIComponent(query)}`;
+        }
+        return this.get(url);
+    };
+
+    uploadMedia = async (
+        file: File,
+    ): Promise<BaseResponse<Media>> => {
+        const formData = new FormData();
+        formData.append('file', file);
+        return await this.request(`/admin/media`, "POST", formData, {
+            'Authorization': `Bearer ${await this.tokenAccessor()}`,
+        });
+    }
 }
