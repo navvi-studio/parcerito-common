@@ -97,12 +97,14 @@ export type OrderTotal = {
     compare_total: number;
     total: number;
     delivery_method_fees: number;
+    delivery_fee: number;
     tax_rate: number;
     tax: number;
     subtotal: number;
     points_used: number;
     product_totals: ProductTotal[];
-    applied_discounts: AppliedProductDiscount[];
+    applied_product_discounts: AppliedProductDiscount[];
+    applied_order_discounts: AppliedOrderDiscount[];
     active_discounts: ResolvedDiscount[];
 };
 
@@ -126,6 +128,14 @@ export type AppliedProductDiscount = {
     temp_id: number;
     old_price: number;
     new_price: number;
+};
+
+export type AppliedOrderDiscount = {
+    discount_id: number;
+    old_delivery_fee: number;
+    new_delivery_fee: number;
+    old_delivery_method_fees: number;
+    new_delivery_method_fees: number;
 };
 
 export type ResolvedBOGO = DiscountTypeBOGO & {

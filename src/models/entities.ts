@@ -375,6 +375,12 @@ export type DiscountTypePercentage = {
     discount_percentage_id: number;
     discount_id: number;
     percentage: number;
+    minimum_purchase: number;
+    maximum_discount: number;
+    apply_to_delivery: boolean;
+    apply_to_delivery_methods: boolean;
+    apply_to_products: boolean;
+    apply_to_other_discounts: boolean;
     created_at: Date;
     updated_at: Date;
 };
