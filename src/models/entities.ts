@@ -84,6 +84,7 @@ export type Customer = {
     created_at: Date;
     updated_at: Date;
     disabled: boolean;
+    deleted_at?: Date;
 };
 
 export type UserCredentials = {
@@ -92,6 +93,7 @@ export type UserCredentials = {
     email: string;
     password: string;
     disabled: boolean;
+    deleted_at?: Date;
 };
 
 export type UserSession = {
@@ -261,6 +263,7 @@ export type Order = {
     points_used: number;
     delivery_fee?: number;
     amount_paid: number;
+    discount: number;
     delivery_method: DeliveryMethod;
     status: OrderStatus;
     created_at: Date;

@@ -151,4 +151,8 @@ export class PublicAPIClient extends APIClient {
     ): Promise<BaseResponse<Customer>> => {
         return await this.post('/customers/update', payload);
     };
+
+    deleteAccount = async (): Promise<BaseResponse<{ success: boolean }>> => {
+        return await this.post('/auth/delete_account', {});
+    };
 }
