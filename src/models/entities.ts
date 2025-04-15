@@ -76,8 +76,8 @@ export type Customer = {
     customer_id: number;
     name: string;
     lastname: string;
-    document_type: DocumentType;
-    document_number: string;
+    document_type?: DocumentType;
+    document_number?: string;
     phone_number: string;
     birth_date?: Date;
     email: string;
