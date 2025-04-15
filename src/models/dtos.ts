@@ -32,7 +32,7 @@ export type UpdateUserDTO = {
     lastname: string;
     email: string;
     phone_number: string;
-    birth_date: string;
+    birth_date?: string;
 };
 
 export type RegisterUserDto = UpdateUserDTO & {
