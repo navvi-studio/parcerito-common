@@ -26,8 +26,13 @@ export class PrivateAPIClient extends APIClient {
     login = async (
         username: string,
         password: string,
+        firebase_token?: string,
     ): Promise<BaseResponse<StaffLoginResponseDto>> => {
-        return await this.post('/admin/auth/login', { username, password });
+        return await this.post('/admin/auth/login', {
+            username,
+            password,
+            firebase_token,
+        });
     };
 
     getMe = async (): Promise<BaseResponse<StaffUser>> => {
@@ -130,13 +135,11 @@ export class PrivateAPIClient extends APIClient {
         return this.get(url);
     };
 
-    uploadMedia = async (
-        file: File,
-    ): Promise<BaseResponse<Media>> => {
+    uploadMedia = async (file: File): Promise<BaseResponse<Media>> => {
         const formData = new FormData();
         formData.append('file', file);
-        return await this.request(`/admin/media`, "POST", formData, {
-            'Authorization': `Bearer ${await this.tokenAccessor()}`,
+        return await this.request(`/admin/media`, 'POST', formData, {
+            Authorization: `Bearer ${await this.tokenAccessor()}`,
         });
-    }
+    };
 }
