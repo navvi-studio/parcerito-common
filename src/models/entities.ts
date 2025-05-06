@@ -133,6 +133,7 @@ export type StaffUserSession = {
     staff_user_id: number;
     credentials_id: number;
     session_token: string;
+    firebase_token?: string;
     created_at: Date;
     expiry: Date;
     invalidated: boolean;
@@ -344,6 +345,7 @@ export type Discount = {
     discount_id: number;
     name: string;
     short_name: string;
+    label?: string;
     description: string;
     type: DiscountType;
     start_date: Date;

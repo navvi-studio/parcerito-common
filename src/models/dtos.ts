@@ -57,10 +57,12 @@ export type ProductFullDTO = Product & {
 export type ProductSelectionPresetFullDTO = ProductSelectionPreset & {
     product: ProductFullDTO;
     preset_values: ProductSelectionPresetValue[];
+    elegible_discounts: number[];
 };
 
 export type ProductCatalogFullDTO = ProductCatalog & {
     product_presets: ProductSelectionPresetFullDTO[];
+    available_discounts: ResolvedDiscount[];
 };
 
 export type OrderProductAddonDTO = {
