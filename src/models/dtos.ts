@@ -118,6 +118,7 @@ export type ProductTotal = Omit<
 > & {
     temp_id: number;
     order_product_addons: ProductAddonTotal[];
+    out_of_stock: boolean;
 };
 
 export type ProductAddonTotal = Omit<
@@ -278,6 +279,6 @@ export type CreateProductDto = {
     purchaseable_with_points: boolean;
     points_cost: number;
     thumbnail_media_id: number;
-}
+};
 
 export type PatchProductDto = Partial<CreateProductDto>;
