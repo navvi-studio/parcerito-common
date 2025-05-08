@@ -25,6 +25,7 @@ import {
     PointsTransactionSource,
     PointsTransactionReason,
     DeliveryMethod,
+    ProductStatus,
 } from '.';
 
 export type UpdateUserDTO = {
@@ -260,3 +261,23 @@ export type AddPointsDTO = AddManualPointsDTO & {
 export type ConsumePointsDTO = AddManualPointsDTO & {};
 
 export type ProductWithMedia = Product & { thumbnail_media: Media };
+
+export type CreateProductDto = {
+    name: string;
+    description: string;
+    price: number;
+    compare_at_price: number;
+    status: ProductStatus;
+    sku: string;
+    delivery_fee: number;
+    pickup_fee: number;
+    taxable: boolean;
+    track_inventory: boolean;
+    out_of_stock: boolean;
+    purchaseable: boolean;
+    purchaseable_with_points: boolean;
+    points_cost: number;
+    thumbnail_media_id: number;
+}
+
+export type PatchProductDto = Partial<CreateProductDto>;

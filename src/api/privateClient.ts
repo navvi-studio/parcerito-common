@@ -12,6 +12,8 @@ import {
     ConsumePointsDTO,
     ProductWithMedia,
     Media,
+    PatchProductDto,
+    Product,
 } from '../models';
 import { APIClient, BaseResponse } from './apiClient';
 
@@ -142,4 +144,11 @@ export class PrivateAPIClient extends APIClient {
             Authorization: `Bearer ${await this.tokenAccessor()}`,
         });
     };
+
+    patchProduct = async (
+        product_id: number,
+        data: PatchProductDto,
+    ): Promise<BaseResponse<Product>> => {
+        return await this.patch(`/admin/products/${product_id}`, data);
+    }
 }

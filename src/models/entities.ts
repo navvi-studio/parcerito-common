@@ -154,6 +154,7 @@ export type Product = {
     sku: string;
     taxable: boolean;
     track_inventory: boolean;
+    out_of_stock: boolean;
     purchaseable: boolean;
     purchaseable_with_points: boolean;
     points_cost: number;

@@ -25,7 +25,7 @@ export abstract class APIClient {
         if (!headers) {
             headers = {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${await this.tokenAccessor()}`,
+                Authorization: `Bearer ${await this.tokenAccessor()}`,
             };
         }
         const response = await fetch(this.resolveUrl(path), {
@@ -59,6 +59,10 @@ export abstract class APIClient {
     };
     put = async <T>(path: string, body: any): Promise<BaseResponse<T>> => {
         const response = await this.requestJson<T>(path, 'PUT', body);
+        return response;
+    };
+    patch = async <T>(path: string, body: any): Promise<BaseResponse<T>> => {
+        const response = await this.requestJson<T>(path, 'PATCH', body);
         return response;
     };
     delete = async <T>(path: string): Promise<BaseResponse<T>> => {
