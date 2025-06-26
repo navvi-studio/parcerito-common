@@ -150,5 +150,11 @@ export class PrivateAPIClient extends APIClient {
         data: PatchProductDto,
     ): Promise<BaseResponse<Product>> => {
         return await this.patch(`/admin/products/${product_id}`, data);
-    }
+    };
+
+    deactivateUser = async (
+        user_id: number,
+    ): Promise<BaseResponse<StaffUser>> => {
+        return await this.post(`/admin/auth/deactivate_user`, { user_id });
+    };
 }
