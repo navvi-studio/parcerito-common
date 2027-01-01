@@ -10,6 +10,7 @@ import {
     DataDictionaryItem,
     Media,
     Discount,
+    DiscountConditionAddon,
     DiscountTypeBOGO,
     DiscountTypePercentage,
     OrderProduct,
@@ -396,4 +397,50 @@ export type SaveProductEditorDTO = {
     product: SaveProductDataDTO;
     selection_groups: SaveSelectionGroupDTO[];
     presets: SavePresetDTO[];
+};
+
+export type PromotionConditionDTO = Pick<
+    DiscountConditionAddon,
+    'product_id' | 'min_quantity' | 'max_quantity' | 'extra_price'
+>;
+
+export type PromotionBOGODTO = Pick<
+    DiscountTypeBOGO,
+    'quantity' | 'free_quantity' | 'limit'
+>;
+
+export type PromotionPercentageDTO = Pick<
+    DiscountTypePercentage,
+    | 'percentage'
+    | 'minimum_purchase'
+    | 'maximum_discount'
+    | 'apply_to_delivery'
+    | 'apply_to_delivery_methods'
+    | 'apply_to_products'
+    | 'apply_to_other_discounts'
+>;
+
+export type SavePromotionDTO = Pick<
+    Discount,
+    'name' | 'short_name' | 'description' | 'type' | 'weekdays' | 'disabled'
+> & {
+    label?: string | null;
+    start_date: string; // YYYY-MM-DD
+    end_date: string; // YYYY-MM-DD, included
+    product_ids: number[]; // Empty = all products
+    conditions: PromotionConditionDTO[]; // Any of them is enough
+    bogo?: PromotionBOGODTO | null;
+    percentage?: PromotionPercentageDTO | null;
+};
+
+export type PromotionDTO = Omit<SavePromotionDTO, 'conditions'> & {
+    discount_id: number;
+    conditions: (PromotionConditionDTO & { product: { name: string } })[];
+};
+
+export type PromotionProductDTO = {
+    product_id: number;
+    name: string;
+    // Single choice options, with the price of the product when selected
+    options: { product_id: number; name: string; price: number }[];
 };

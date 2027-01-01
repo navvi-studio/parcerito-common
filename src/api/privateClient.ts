@@ -20,6 +20,9 @@ import {
     ProductListDTO,
     ProductListFilter,
     SaveProductEditorDTO,
+    PromotionDTO,
+    PromotionProductDTO,
+    SavePromotionDTO,
 } from '../models';
 import { APIClient, BaseResponse } from './apiClient';
 
@@ -198,6 +201,41 @@ export class PrivateAPIClient extends APIClient {
         data: SaveProductEditorDTO,
     ): Promise<BaseResponse<ProductEditorDTO>> => {
         return await this.put(`/admin/products/${product_id}/editor`, data);
+    };
+
+    getPromotions = async (): Promise<BaseResponse<PromotionDTO[]>> => {
+        return await this.get('/admin/promotions');
+    };
+
+    getPromotionProducts = async (): Promise<
+        BaseResponse<PromotionProductDTO[]>
+    > => {
+        return await this.get('/admin/promotions/products');
+    };
+
+    getPromotion = async (
+        discount_id: number,
+    ): Promise<BaseResponse<PromotionDTO>> => {
+        return await this.get(`/admin/promotions/${discount_id}`);
+    };
+
+    createPromotion = async (
+        data: SavePromotionDTO,
+    ): Promise<BaseResponse<PromotionDTO>> => {
+        return await this.post('/admin/promotions', data);
+    };
+
+    savePromotion = async (
+        discount_id: number,
+        data: SavePromotionDTO,
+    ): Promise<BaseResponse<PromotionDTO>> => {
+        return await this.put(`/admin/promotions/${discount_id}`, data);
+    };
+
+    deletePromotion = async (
+        discount_id: number,
+    ): Promise<BaseResponse<{ success: boolean }>> => {
+        return await this.delete(`/admin/promotions/${discount_id}`);
     };
 
     deactivateUser = async (

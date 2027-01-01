@@ -363,6 +363,7 @@ export type DiscountConditionAddon = {
     product_id: number;
     min_quantity: number;
     max_quantity: number;
+    extra_price: number;
     created_at: Date;
     updated_at: Date;
 };
