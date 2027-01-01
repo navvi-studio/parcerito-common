@@ -100,7 +100,7 @@ export const getQuantity = (
     const presetValue = preset?.preset_values.find(
         (value) => value.addon_id === addon.product_relationship_id,
     );
-    return presetValue?.quantity || addon.default_quantity;
+    return presetValue?.quantity ?? addon.default_quantity;
 };
 
 export const getUnitPrice = (

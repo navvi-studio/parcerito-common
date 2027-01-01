@@ -282,3 +282,118 @@ export type CreateProductDto = {
 };
 
 export type PatchProductDto = Partial<CreateProductDto>;
+
+export type ProductListFilter =
+    | 'all'
+    | 'sellable'
+    | 'options'
+    | 'out_of_stock';
+
+export type ProductListItemDTO = Product & {
+    thumbnail_media: Media | null;
+    preset_count: number;
+    addon_reference_count: number;
+    min_price: number;
+    max_price: number;
+};
+
+export type ProductListDTO = {
+    products: ProductListItemDTO[];
+    counts: Record<ProductListFilter, number>;
+};
+
+export type EditorSelectionGroupDTO = ProductAddonSelectionGroupFullDTO & {
+    // Every product that uses this group
+    products: { product_id: number; name: string }[];
+};
+
+export type EditorPresetDTO = ProductSelectionPreset & {
+    preset_values: ProductSelectionPresetValue[];
+    product_catalogs: { product_catalog_id: number }[];
+};
+
+export type ProductEditorDTO = Product & {
+    thumbnail_media: Media | null;
+    created_by: Pick<StaffUser, 'name' | 'lastname'> | null;
+    updated_by: Pick<StaffUser, 'name' | 'lastname'> | null;
+    selection_groups: EditorSelectionGroupDTO[];
+    presets: EditorPresetDTO[];
+};
+
+export type SaveProductDataDTO = Pick<
+    Product,
+    | 'name'
+    | 'description'
+    | 'sku'
+    | 'status'
+    | 'price'
+    | 'delivery_fee'
+    | 'pickup_fee'
+    | 'out_of_stock'
+    | 'purchaseable'
+    | 'purchaseable_with_points'
+    | 'points_cost'
+> & {
+    compare_at_price?: number | null;
+    thumbnail_media_id?: number | null;
+};
+
+export type SaveAddonDTO = Pick<
+    ProductAddonRelationship,
+    | 'product_id'
+    | 'ind_min_quantity'
+    | 'ind_max_quantity'
+    | 'default_quantity'
+    | 'included_quantity'
+    | 'should_override_price'
+    | 'override_price'
+    | 'override_compare_at_price'
+    | 'purchaseable_with_points'
+    | 'should_override_points_cost'
+    | 'override_points_cost'
+> & {
+    ref: string; // Identifies the addon in the request, used by the presets
+    product_relationship_id?: number;
+    override_name?: string | null;
+    description?: string | null;
+    icon?: string | null;
+};
+
+type SelectionGroupContentDTO = Pick<
+    ProductAddonSelectionGroup,
+    | 'name'
+    | 'description'
+    | 'type'
+    | 'layout'
+    | 'order'
+    | 'primary'
+    | 'show_hint'
+    | 'min_quantity'
+    | 'max_quantity'
+> & { addons: SaveAddonDTO[] };
+
+// keep: link the group without modifying it
+// update: modify it for every product that uses it
+// copy: leave the original untouched and give the product its own copy
+// create: create a new group
+export type SaveSelectionGroupDTO =
+    | { mode: 'keep'; selection_group_id: number }
+    | (SelectionGroupContentDTO & {
+          mode: 'update' | 'copy';
+          selection_group_id: number;
+          updated_at?: string;
+      })
+    | (SelectionGroupContentDTO & { mode: 'create' });
+
+export type SavePresetDTO = {
+    product_selection_preset_id?: number;
+    product_catalog_ids: number[];
+    values: { addon_ref: string; quantity: number }[];
+};
+
+export type SaveProductEditorDTO = {
+    updated_at?: string;
+    product: SaveProductDataDTO;
+    selection_groups: SaveSelectionGroupDTO[];
+    presets: SavePresetDTO[];
+};

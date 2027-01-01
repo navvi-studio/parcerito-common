@@ -14,6 +14,12 @@ import {
     Media,
     PatchProductDto,
     Product,
+    EditorSelectionGroupDTO,
+    ProductCatalog,
+    ProductEditorDTO,
+    ProductListDTO,
+    ProductListFilter,
+    SaveProductEditorDTO,
 } from '../models';
 import { APIClient, BaseResponse } from './apiClient';
 
@@ -150,6 +156,48 @@ export class PrivateAPIClient extends APIClient {
         data: PatchProductDto,
     ): Promise<BaseResponse<Product>> => {
         return await this.patch(`/admin/products/${product_id}`, data);
+    };
+
+    listProducts = async (
+        skip: number = 0,
+        take: number = 25,
+        query?: string,
+        filter: ProductListFilter = 'all',
+    ): Promise<BaseResponse<ProductListDTO>> => {
+        let url = `/admin/products/list?skip=${skip}&take=${take}&filter=${filter}`;
+        if (query) {
+            url += `&query=${encodeURIComponent(query)}`;
+        }
+        return await this.get(url);
+    };
+
+    getAllCatalogs = async (): Promise<BaseResponse<ProductCatalog[]>> => {
+        return await this.get('/admin/products/catalogs');
+    };
+
+    getSelectionGroups = async (): Promise<
+        BaseResponse<EditorSelectionGroupDTO[]>
+    > => {
+        return await this.get('/admin/products/selection_groups');
+    };
+
+    getEditorProduct = async (
+        product_id: number,
+    ): Promise<BaseResponse<ProductEditorDTO>> => {
+        return await this.get(`/admin/products/${product_id}/editor`);
+    };
+
+    createEditorProduct = async (
+        data: SaveProductEditorDTO,
+    ): Promise<BaseResponse<ProductEditorDTO>> => {
+        return await this.post('/admin/products/editor', data);
+    };
+
+    saveEditorProduct = async (
+        product_id: number,
+        data: SaveProductEditorDTO,
+    ): Promise<BaseResponse<ProductEditorDTO>> => {
+        return await this.put(`/admin/products/${product_id}/editor`, data);
     };
 
     deactivateUser = async (
